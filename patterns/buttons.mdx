@@ -1,0 +1,167 @@
+---
+title: 'Button patterns'
+description: 'Building accessible buttons with proper semantics and keyboard support'
+icon: 'hand-pointer'
+---
+
+## Why native buttons matter
+
+When building interactive elements, we should always prefer **native implementations** over custom ones whenever possible. Nowhere is this more prevalent than with buttons.
+
+Native HTML buttons provide essential accessible features out of the box without any additional work:
+
+<AccordionGroup>
+  <Accordion title="Semantic role">
+    Native buttons automatically have the proper ARIA role of `button`, which tells screen readers and other assistive technologies that the element is interactive and can be activated.
+  </Accordion>
+
+  <Accordion title="Keyboard controls">
+    Both the `Enter` and `Space` keys automatically activate the click event on native buttons. Custom elements require manual event handling for both keys.
+  </Accordion>
+
+  <Accordion title="Focus management">
+    Buttons are correctly placed in the focus order of the page by default with `tabindex="0"`. They receive focus when users navigate with the Tab key.
+  </Accordion>
+
+  <Accordion title="Form integration">
+    Native buttons work seamlessly with forms, support the `disabled` attribute, and provide attributes like `type`, `form`, and `formaction` for advanced use cases.
+  </Accordion>
+</AccordionGroup>
+
+## Native button example
+
+Here's a simple native button from the course website:
+
+```html
+<button class="my-2">Classic button</button>
+```
+
+This single line of code provides all the accessibility features mentioned above.
+
+## Common pitfalls: div buttons
+
+One of the most common accessibility mistakes is creating "buttons" using `<div>` or `<span>` elements:
+
+<Warning>
+  **Avoid this pattern:**
+  
+  ```html
+  <div onclick="handleClick()">Click me</div>
+  ```
+  
+  This div has several critical accessibility issues:
+  - No semantic meaning (not announced as a button)
+  - Not keyboard accessible (can't be activated with Enter or Space)
+  - Not in the focus order (can't be reached with Tab key)
+  - No disabled state support
+</Warning>
+
+### What's wrong with div buttons?
+
+- **Screen readers** won't announce them as interactive elements
+- **Keyboard users** can't activate them without a mouse
+- **Not in tab order** - users navigating with keyboard will skip right over them
+- **No form integration** - can't submit forms or use standard button attributes
+- **More code** - requires additional JavaScript and ARIA attributes to match native functionality
+
+## Building accessible custom buttons
+
+If you absolutely must use a non-button element (which should be rare), you need to manually add all the accessibility features:
+
+```html
+<div
+  role="button"
+  tabindex="0"
+  onclick="handleClick()"
+  onkeydown="handleKeyDown(event)"
+>
+  Click me
+</div>
+```
+
+```javascript
+function handleKeyDown(event) {
+  // Activate on Enter or Space
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault(); // Prevent page scroll on Space
+    handleClick();
+  }
+}
+```
+
+### Required attributes and handlers
+
+<Steps>
+  <Step title="Add role='button'">
+    Tells assistive technologies this element is a button:
+    
+    ```html
+    <div role="button">Click me</div>
+    ```
+  </Step>
+
+  <Step title="Add tabindex='0'">
+    Makes the element keyboard focusable and adds it to the natural tab order:
+    
+    ```html
+    <div role="button" tabindex="0">Click me</div>
+    ```
+  </Step>
+
+  <Step title="Handle Enter and Space keys">
+    Both keys should activate the button (native buttons do this automatically):
+    
+    ```javascript
+    element.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        // Trigger your click action
+      }
+    });
+    ```
+    
+    <Note>
+      Remember to call `preventDefault()` for the Space key to prevent page scrolling.
+    </Note>
+  </Step>
+
+  <Step title="Implement disabled state">
+    If needed, handle the disabled state with ARIA:
+    
+    ```html
+    <div role="button" tabindex="-1" aria-disabled="true">Click me</div>
+    ```
+    
+    And prevent activation in your event handlers when `aria-disabled="true"`.
+  </Step>
+</Steps>
+
+## Best practices
+
+<CardGroup cols={2}>
+  <Card title="Use native buttons" icon="check">
+    Always prefer `<button>` over custom implementations. It's simpler, more reliable, and more accessible.
+  </Card>
+  
+  <Card title="Use button for actions" icon="hand-pointer">
+    Use `<button>` for actions that don't navigate (like opening modals, toggling content, or submitting forms).
+  </Card>
+  
+  <Card title="Use links for navigation" icon="link">
+    Use `<a>` tags for navigation to different pages or locations. Don't use buttons styled as links.
+  </Card>
+  
+  <Card title="Provide visible focus indicators" icon="bullseye">
+    Ensure your buttons have clear, visible focus indicators for keyboard users. Never remove outlines without providing an alternative.
+  </Card>
+</CardGroup>
+
+## Exercise
+
+Ready to practice? Try the [Custom Button Exercise](/exercises/custom-button-exercise) where you'll convert a `<div>` element into a fully functioning accessible button.
+
+## Resources
+
+- [MDN: Button element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button)
+- [WAI-ARIA: Button role](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+- [WebAIM: Keyboard Accessibility](https://webaim.org/techniques/keyboard/)

@@ -1,0 +1,300 @@
+---
+title: Broken landmarks exercise
+description: Fix landmark element issues in a broken page to improve screen reader navigation
+icon: map
+---
+
+## Exercise objective
+
+In this exercise, you'll identify and fix landmark element issues in a deliberately broken page. This will help you understand the importance of proper semantic HTML structure for screen reader users.
+
+## The challenge
+
+Navigate to the **Broken Landmarks** page in the course demo site:
+
+```
+http://localhost:3000/broken-landmarks
+```
+
+<Note>
+  Make sure you have the development server running with `bun run dev` before accessing this page.
+</Note>
+
+### What's wrong?
+
+The page looks fine visually, but has serious structural problems that affect accessibility:
+
+- Generic `<div>` elements instead of semantic landmarks
+- Missing or incorrect landmark elements
+- No clear page structure for screen readers
+- Poor navigation experience for assistive technology users
+
+## What are landmarks?
+
+Landmark elements provide a way to identify and navigate major sections of a page. Screen readers use them to help users quickly jump between different areas.
+
+### Key landmark elements
+
+<CardGroup cols={2}>
+  <Card title="<header>" icon="heading">
+    Contains the site banner, logo, and main navigation. Usually appears at the top of the page.
+  </Card>
+  
+  <Card title="<nav>" icon="compass">
+    Contains navigation links, either primary site navigation or secondary navigation menus.
+  </Card>
+  
+  <Card title="<main>" icon="file-lines">
+    Contains the primary content of the page. There should only be one `<main>` element per page.
+  </Card>
+  
+  <Card title="<footer>" icon="down-left-and-up-right-to-center">
+    Contains footer information like copyright, contact info, and secondary links.
+  </Card>
+  
+  <Card title="<section>" icon="table-cells">
+    Represents a thematic grouping of content, typically with a heading.
+  </Card>
+  
+  <Card title="<aside>" icon="sidebar">
+    Contains tangentially related content, like sidebars or pull quotes.
+  </Card>
+</CardGroup>
+
+## Your task
+
+<Steps>
+  <Step title="Examine the broken page">
+    Open `src/pages/broken-landmarks.html` in your code editor and inspect the HTML structure.
+    
+    <Accordion title="What you'll see">
+      The page uses `<div>` elements where semantic landmarks should be:
+      
+      ```html
+      <!-- BAD: Generic divs -->
+      <div class="sticky top-0 z-10 bg-slate-300/30 py-3 shadow-lg backdrop-blur-sm">
+        <!-- Navigation content -->
+      </div>
+      
+      <span id="main-content" class="grid place-items-center" tabindex="-1">
+        <!-- Main content -->
+      </span>
+      
+      <div class="bg-slate-300/30 py-5 text-center">
+        <!-- Footer content -->
+      </div>
+      ```
+    </Accordion>
+  </Step>
+  
+  <Step title="Replace the header">
+    Replace the first `<div>` with a proper `<header>` element:
+    
+    ```html
+    <header class="sticky top-0 z-10 bg-slate-300/30 py-3 shadow-lg backdrop-blur-sm">
+      <!-- Keep the skip link -->
+      <a href="#main-content" class="skip-link">Skip to content</a>
+      
+      <!-- Navigation should also be a landmark -->
+      <nav class="container mx-auto flex items-center justify-between gap-4 max-md:flex-wrap [&_a]:p-2">
+        <!-- Navigation content -->
+      </nav>
+    </header>
+    ```
+  </Step>
+  
+  <Step title="Fix the main content area">
+    Replace the `<span>` with a proper `<main>` element:
+    
+    ```html
+    <main id="main-content" class="grid place-items-center" tabindex="-1">
+      <div class="text-center text-xl">
+        <!-- Content -->
+      </div>
+    </main>
+    ```
+    
+    <Warning>
+      The `id="main-content"` is important because the skip link targets it. Keep this attribute!
+    </Warning>
+  </Step>
+  
+  <Step title="Replace the footer">
+    Replace the last `<div>` with a proper `<footer>` element:
+    
+    ```html
+    <footer class="bg-slate-300/30 py-5 text-center">
+      <p>Web A11y for Devs, <span id="current-year"></span></p>
+    </footer>
+    ```
+  </Step>
+  
+  <Step title="Test with a screen reader">
+    Open the page with a screen reader and test the landmark navigation:
+    
+    <Tabs>
+      <Tab title="NVDA (Windows)">
+        - Press `D` to cycle through landmarks
+        - Press `Insert + F7` to open the Elements List
+        - Select "Landmarks" to see all landmarks on the page
+      </Tab>
+      
+      <Tab title="JAWS (Windows)">
+        - Press `;` (semicolon) to cycle through landmarks
+        - Press `Insert + F3` to open the Element List
+        - Select "Landmarks" from the dropdown
+      </Tab>
+      
+      <Tab title="VoiceOver (macOS)">
+        - Press `Control + Option + U` to open the Rotor
+        - Use arrow keys to navigate to "Landmarks"
+        - Press `Control + Option + Arrow Keys` to move between landmarks
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Verify the fixes">
+    Test that you can now:
+    - Navigate directly to the main content using the skip link
+    - Use screen reader landmark navigation to jump between header, nav, main, and footer
+    - See a logical structure when viewing the page outline
+  </Step>
+</Steps>
+
+## Complete solution
+
+Here's the corrected structure:
+
+```html broken-landmarks.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Head content -->
+  </head>
+
+  <body class="min-h-dvh">
+    <!-- Proper header landmark -->
+    <header class="sticky top-0 z-10 bg-slate-300/30 py-3 shadow-lg backdrop-blur-sm">
+      <a href="#main-content" class="skip-link">Skip to content</a>
+
+      <!-- Proper nav landmark -->
+      <nav class="container mx-auto flex items-center justify-between gap-4 max-md:flex-wrap [&_a]:p-2">
+        <!-- Navigation content -->
+      </nav>
+    </header>
+
+    <!-- Proper main landmark -->
+    <main id="main-content" class="grid place-items-center" tabindex="-1">
+      <div class="text-center text-xl">
+        <p>
+          You found the secret "Broken Landmarks" page! 🥳
+          <br />
+          Hmm... why are all the colors off?
+        </p>
+
+        <br />
+
+        <p>
+          Try to identify and fix all <b>landmark element related issues</b> you can find - there's
+          quite a few of them...
+        </p>
+
+        <a href="./introduction" class="font-semibold text-blue-800 underline">
+          Back to Introduction</a
+        >
+      </div>
+    </main>
+
+    <!-- Proper footer landmark -->
+    <footer class="bg-slate-300/30 py-5 text-center">
+      <p>Web A11y for Devs, <span id="current-year"></span></p>
+    </footer>
+  </body>
+</html>
+```
+
+## Testing your solution
+
+### Browser DevTools
+
+Most modern browsers show landmark structure:
+
+<Accordion title="Chrome DevTools">
+  1. Open DevTools (F12)
+  2. Go to the **Elements** tab
+  3. Look for the **Accessibility** pane (you may need to enable it)
+  4. Expand the **Accessibility tree** to see landmarks
+</Accordion>
+
+<Accordion title="Firefox DevTools">
+  1. Open DevTools (F12)
+  2. Go to the **Accessibility** tab
+  3. View the **Accessibility tree** to see landmark structure
+</Accordion>
+
+### Automated testing
+
+You can also use automated tools:
+
+```bash
+# Using axe-core CLI
+npx @axe-core/cli http://localhost:3000/broken-landmarks
+
+# Using pa11y
+npx pa11y http://localhost:3000/broken-landmarks
+```
+
+## Best practices
+
+<Check>
+  **Use one `<main>` per page** - There should only be one main landmark that contains the primary content.
+</Check>
+
+<Check>
+  **Include a skip link** - Always provide a "Skip to main content" link at the top of the page.
+</Check>
+
+<Check>
+  **Use `<nav>` for navigation** - Wrap navigation menus in `<nav>` elements, not just `<ul>` lists.
+</Check>
+
+<Check>
+  **Label multiple landmarks of the same type** - If you have multiple `<nav>` elements, use `aria-label` or `aria-labelledby` to distinguish them.
+</Check>
+
+<Check>
+  **Keep heading hierarchy** - Use proper heading levels (h1, h2, h3) to structure content within landmarks.
+</Check>
+
+## Why landmarks matter
+
+<Info>
+  Screen reader users often navigate by landmarks rather than reading the entire page. Without proper landmarks, they must read through all content linearly, which is time-consuming and frustrating.
+</Info>
+
+A well-structured page allows screen reader users to:
+- Quickly jump to the main content
+- Skip repetitive navigation
+- Navigate between major page sections
+- Understand the page structure at a glance
+
+## Learn more
+
+<CardGroup cols={2}>
+  <Card title="Landmark patterns" icon="map" href="/patterns/landmarks">
+    Learn more about landmark elements and when to use them
+  </Card>
+  
+  <Card title="Semantic HTML" icon="code" href="/fundamentals/semantic-html">
+    Understand the importance of semantic HTML for accessibility
+  </Card>
+</CardGroup>
+
+## Congratulations!
+
+You've completed all three exercises. You now understand:
+- How to respect user motion preferences
+- Why native HTML elements are important
+- How to structure pages with proper landmarks
+
+These fundamentals will help you build more accessible web applications.

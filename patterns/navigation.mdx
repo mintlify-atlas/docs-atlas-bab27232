@@ -1,0 +1,496 @@
+---
+title: 'Navigation patterns'
+description: 'Building accessible navigation with skip links, keyboard support, and proper ARIA attributes'
+icon: 'compass'
+---
+
+## Skip links for keyboard users
+
+Skip links are one of the most important accessibility features for keyboard users. They allow users to bypass repetitive navigation and jump directly to the main content.
+
+### Why skip links matter
+
+<Info>
+  Keyboard users must tab through every focusable element to navigate a page. Without skip links, they must tab through the entire navigation menu on every page load before reaching the main content.
+</Info>
+
+For a site with 20 navigation links, a keyboard user would need to press Tab 20 times on every page just to reach the content. Skip links solve this problem.
+
+### Implementing skip links
+
+Here's how the course website implements a skip link:
+
+```html
+<header class="sticky top-0 z-10 py-3">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="container mx-auto flex items-center justify-between gap-4">
+    <!-- Navigation content -->
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <!-- Main page content -->
+</main>
+```
+
+<Steps>
+  <Step title="Create the skip link">
+    Place a skip link as the first focusable element in your `<header>`:
+    
+    ```html
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    ```
+  </Step>
+
+  <Step title="Add ID to main content">
+    Give your `<main>` element an `id` that matches the skip link href:
+    
+    ```html
+    <main id="main-content" tabindex="-1">
+      <!-- Content -->
+    </main>
+    ```
+    
+    <Note>
+      The `tabindex="-1"` allows the main element to receive focus programmatically without adding it to the natural tab order.
+    </Note>
+  </Step>
+
+  <Step title="Style the skip link">
+    Make the skip link visible when focused. It can be hidden by default but must appear when keyboard users tab to it:
+    
+    ```css
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    
+    .skip-link:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      /* Add visible styling */
+      padding: 0.5rem 1rem;
+      background: #3B82F6;
+      color: white;
+      text-decoration: none;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Accessible navigation menus
+
+### Basic navigation structure
+
+Here's the navigation structure from the course website:
+
+```html index.html
+<header class="sticky top-0 z-10 py-3">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav
+    class="container mx-auto flex items-center justify-between gap-4 max-md:flex-wrap [&_a]:p-2"
+  >
+    <h1 class="max-md:mx-auto">
+      <a class="flex items-center gap-2 text-2xl" href="/" aria-current="page">
+        <img
+          src="../../public/tdl-logo.jpg"
+          width="30"
+          height="30"
+          class="inline rounded-full shadow-md"
+          alt="TestDevLab"
+        />
+        Web A11y for Devs
+      </a>
+    </h1>
+
+    <ul class="flex flex-wrap gap-2 *:min-w-fit max-md:w-full max-md:justify-between">
+      <li><a href="./introduction">Introduction</a></li>
+    </ul>
+  </nav>
+</header>
+```
+
+### Key accessibility features
+
+<CardGroup cols={2}>
+  <Card title="Semantic nav element" icon="map-location-dot">
+    Using `<nav>` tells screen readers this is a navigation region, allowing users to jump directly to it.
+  </Card>
+  
+  <Card title="List structure" icon="list">
+    Using `<ul>` and `<li>` provides semantic structure and count information ("list, 1 item").
+  </Card>
+  
+  <Card title="Descriptive link text" icon="text">
+    Links have clear, descriptive text like "Introduction" instead of generic "click here".
+  </Card>
+  
+  <Card title="Current page indication" icon="location-dot">
+    The `aria-current="page"` attribute marks the current page for screen reader users.
+  </Card>
+</CardGroup>
+
+## Current page indication
+
+The `aria-current` attribute is crucial for helping users understand their location within the site.
+
+### Using aria-current
+
+```html
+<ul>
+  <li><a href="./introduction" aria-current="page">Introduction</a></li>
+  <li><a href="./components">Components</a></li>
+  <li><a href="./forms">Forms</a></li>
+</ul>
+```
+
+When a screen reader encounters `aria-current="page"`, it announces something like:
+
+<Info>
+  "Introduction, link, current page"
+</Info>
+
+This immediately tells users which page they're currently viewing.
+
+### Values for aria-current
+
+<AccordionGroup>
+  <Accordion title="page">
+    Indicates the current page within a set of pages.
+    
+    ```html
+    <a href="/introduction" aria-current="page">Introduction</a>
+    ```
+    
+    Most common use case for navigation menus.
+  </Accordion>
+
+  <Accordion title="step">
+    Indicates the current step in a multi-step process.
+    
+    ```html
+    <li aria-current="step">Step 2: Payment</li>
+    ```
+    
+    Useful for checkout flows or wizards.
+  </Accordion>
+
+  <Accordion title="location">
+    Indicates the current location within an environment or context.
+    
+    ```html
+    <a href="#section-2" aria-current="location">Section 2</a>
+    ```
+    
+    Good for table of contents or in-page navigation.
+  </Accordion>
+
+  <Accordion title="date">
+    Indicates the current date within a calendar or date picker.
+    
+    ```html
+    <button aria-current="date">March 4, 2026</button>
+    ```
+  </Accordion>
+
+  <Accordion title="time">
+    Indicates the current time within a time picker.
+    
+    ```html
+    <button aria-current="time">10:30 AM</button>
+    ```
+  </Accordion>
+
+  <Accordion title="true">
+    Generic current indicator when no specific type applies.
+    
+    ```html
+    <div aria-current="true">Current item</div>
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+  Don't use `aria-current="false"` - simply omit the attribute on non-current items.
+</Warning>
+
+## Keyboard navigation best practices
+
+### Tab order matters
+
+Ensure your navigation follows a logical tab order:
+
+<Steps>
+  <Step title="Skip link first">
+    The skip link should be the first focusable element:
+    
+    ```html
+    <header>
+      <a href="#main-content" class="skip-link">Skip to content</a>
+      <!-- Then navigation -->
+    </header>
+    ```
+  </Step>
+
+  <Step title="Logo and navigation">
+    Then users should be able to tab through the logo and navigation links in a logical order:
+    
+    ```html
+    <nav>
+      <h1><a href="/">Logo</a></h1>
+      <ul>
+        <li><a href="/introduction">Introduction</a></li>
+        <li><a href="/course-structure">Course Structure</a></li>
+      </ul>
+    </nav>
+    ```
+  </Step>
+
+  <Step title="Main content next">
+    After navigation, focus should move into the main content area.
+  </Step>
+</Steps>
+
+<Warning>
+  Never use `tabindex` values greater than 0. This disrupts the natural tab order and creates a confusing experience.
+  
+  ```html
+  <!-- Bad - don't do this -->
+  <a href="/" tabindex="1">Link 1</a>
+  <a href="/" tabindex="2">Link 2</a>
+  ```
+</Warning>
+
+### Focus indicators
+
+All navigation links must have visible focus indicators. From the course material:
+
+<Info>
+  "Any interactive element must have a **focus indicator** to let (keyboard-only) users know where they are on the page."
+</Info>
+
+You don't have to use the default outline - there are many creative ways to show focus:
+
+```css
+/* Background change on focus */
+nav a:focus {
+  background-color: #3B82F6;
+  color: white;
+  outline: none;
+}
+
+/* Box shadow focus indicator */
+nav a:focus {
+  box-shadow: 0 0 0 3px #3B82F6;
+  outline: none;
+}
+
+/* Transform on focus */
+nav a:focus {
+  transform: scale(1.05);
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+```
+
+<Warning>
+  If you remove the default outline with `outline: none`, you MUST provide an alternative visible focus indicator. Never leave interactive elements without a focus indicator.
+</Warning>
+
+## Multiple navigation regions
+
+When you have multiple `<nav>` elements on a page, label them to help screen reader users distinguish between them:
+
+```html
+<header>
+  <nav aria-label="Primary navigation">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/introduction">Introduction</a></li>
+      <li><a href="/course-structure">Course Structure</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Content -->
+</main>
+
+<footer>
+  <nav aria-label="Footer navigation">
+    <ul>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+    </ul>
+  </nav>
+</footer>
+```
+
+## Mobile navigation considerations
+
+For responsive navigation menus that toggle visibility:
+
+### Toggle button accessibility
+
+```html
+<button
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  class="menu-toggle"
+>
+  <span class="sr-only">Open menu</span>
+  <!-- Hamburger icon -->
+</button>
+
+<nav id="mobile-menu" hidden>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <!-- More links -->
+  </ul>
+</nav>
+```
+
+<Steps>
+  <Step title="Use aria-expanded">
+    Indicates whether the menu is expanded or collapsed:
+    
+    ```javascript
+    toggleButton.addEventListener('click', () => {
+      const expanded = toggleButton.getAttribute('aria-expanded') === 'true';
+      toggleButton.setAttribute('aria-expanded', !expanded);
+      menu.hidden = expanded;
+    });
+    ```
+  </Step>
+
+  <Step title="Use aria-controls">
+    Links the button to the menu it controls:
+    
+    ```html
+    <button aria-controls="mobile-menu">Menu</button>
+    <nav id="mobile-menu"><!-- Links --></nav>
+    ```
+  </Step>
+
+  <Step title="Toggle hidden attribute">
+    Use the `hidden` attribute to hide/show the menu:
+    
+    ```javascript
+    menu.hidden = false; // Show
+    menu.hidden = true;  // Hide
+    ```
+  </Step>
+
+  <Step title="Manage focus">
+    When the menu opens, optionally move focus to the first link. When it closes, return focus to the toggle button:
+    
+    ```javascript
+    if (!expanded) {
+      // Opening menu
+      menu.querySelector('a').focus();
+    } else {
+      // Closing menu
+      toggleButton.focus();
+    }
+    ```
+  </Step>
+</Steps>
+
+## Real-world example
+
+The course website demonstrates these patterns throughout its navigation structure:
+
+```html
+<body class="min-h-dvh">
+  <header class="sticky top-0 z-10 py-3">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <nav class="container mx-auto flex items-center justify-between gap-4">
+      <h1 class="max-md:mx-auto">
+        <a class="flex items-center gap-2 text-2xl" href="/">
+          <img
+            src="../../public/tdl-logo.jpg"
+            width="30"
+            height="30"
+            class="inline rounded-full shadow-md"
+            alt="TestDevLab"
+          />
+          Web A11y for Devs
+        </a>
+      </h1>
+
+      <ul class="flex flex-wrap gap-2">
+        <li><a href="./introduction" aria-current="page">Introduction</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Main content here -->
+  </main>
+
+  <footer class="py-3 text-center font-semibold">
+    <p>Web A11y for Devs, <span id="current-year"></span></p>
+  </footer>
+</body>
+```
+
+Notice:
+- Skip link at the top
+- Semantic `<nav>` element
+- List structure for navigation items
+- `aria-current="page"` on current page link
+- Proper landmark elements (header, nav, main, footer)
+- Descriptive link text
+- Logo with alt text on image
+
+## Best practices checklist
+
+<AccordionGroup>
+  <Accordion title="Include skip links" icon="check">
+    Always provide a skip link as the first focusable element to bypass navigation.
+  </Accordion>
+
+  <Accordion title="Use semantic HTML" icon="check">
+    Use `<nav>`, `<ul>`, and `<li>` for navigation menus, not generic divs.
+  </Accordion>
+
+  <Accordion title="Mark current page" icon="check">
+    Use `aria-current="page"` on the current page link in navigation.
+  </Accordion>
+
+  <Accordion title="Visible focus indicators" icon="check">
+    Ensure all navigation links have clear, visible focus indicators.
+  </Accordion>
+
+  <Accordion title="Logical tab order" icon="check">
+    Never use `tabindex` > 0. Let the DOM order define the tab order.
+  </Accordion>
+
+  <Accordion title="Label multiple navs" icon="check">
+    Use `aria-label` to distinguish between multiple navigation regions.
+  </Accordion>
+
+  <Accordion title="Descriptive link text" icon="check">
+    Use meaningful link text, not "click here" or "read more".
+  </Accordion>
+
+  <Accordion title="Mobile considerations" icon="check">
+    Use `aria-expanded` and `aria-controls` for mobile menu toggles.
+  </Accordion>
+</AccordionGroup>
+
+## Resources
+
+- [WAI-ARIA: aria-current](https://www.w3.org/TR/wai-aria-1.2/#aria-current)
+- [WebAIM: Skip Navigation Links](https://webaim.org/techniques/skipnav/)
+- [WAI: Navigation Menu Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+- [MDN: nav element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav)

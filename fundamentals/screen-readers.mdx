@@ -1,0 +1,184 @@
+---
+title: 'Screen readers'
+description: 'Learn about screen readers, how they work, and how to use them for testing web accessibility.'
+keywords: ['screen readers', 'NVDA', 'JAWS', 'VoiceOver', 'TalkBack', 'Narrator', 'Orca', 'text-to-speech', 'assistive technology']
+icon: 'microphone'
+---
+
+## What are screen readers?
+
+Screen readers are hardware and software technologies that **parse the content of any application** and read it out loud using **text-to-speech**.
+
+They are essential assistive technologies for users who are blind or have low vision, enabling them to navigate and interact with digital content through audio feedback and keyboard commands.
+
+## How screen readers work
+
+Screen readers work by:
+
+1. **Parsing the DOM** - Reading the HTML structure and semantic elements of a web page
+2. **Converting to speech** - Using text-to-speech (TTS) engines to vocalize content
+3. **Providing navigation** - Offering keyboard shortcuts to move through content efficiently
+4. **Announcing context** - Informing users about element types, states, and relationships
+
+## Screen readers by operating system
+
+### Windows
+
+<AccordionGroup>
+  <Accordion title="NVDA (NonVisual Desktop Access)" icon="windows">
+    **NVDA** is a free, open-source screen reader for Windows.
+    
+    - **Download**: [nvaccess.org/download](https://www.nvaccess.org/download/)
+    - **Cost**: Free
+    - **Best for**: Developers learning accessibility, general users
+    - **Key features**: Active community, frequent updates, highly customizable
+  </Accordion>
+
+  <Accordion title="JAWS (Job Access With Speech)" icon="windows">
+    **JAWS** is a commercial screen reader widely used in professional environments.
+    
+    - **Download**: [freedomscientific.com](https://support.freedomscientific.com/Downloads/JAWS)
+    - **Cost**: Paid (licensing required)
+    - **Best for**: Professional users, enterprise environments
+    - **Key features**: Extensive features, strong braille support, industry standard
+  </Accordion>
+
+  <Accordion title="Narrator" icon="windows">
+    **Narrator** is Microsoft's built-in screen reader for Windows.
+    
+    - **Access**: Pre-installed on Windows 10/11 (Win + Ctrl + Enter)
+    - **Cost**: Free (built-in)
+    - **Best for**: Basic accessibility testing, quick checks
+    - **Guide**: [Microsoft's complete guide to Narrator](https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1)
+  </Accordion>
+</AccordionGroup>
+
+### macOS
+
+<Card title="VoiceOver" icon="apple" href="https://support.apple.com/en-mk/guide/voiceover/welcome/mac">
+  **VoiceOver** is Apple's built-in screen reader for macOS.
+  
+  - **Access**: Pre-installed on all Macs (Cmd + F5 or triple-press Touch ID)
+  - **Cost**: Free (built-in)
+  - **Best for**: macOS users, iOS development testing
+  - **Key features**: Deep system integration, excellent with Safari
+</Card>
+
+### Linux
+
+<Card title="Orca" icon="linux" href="https://orca.gnome.org/">
+  **Orca** is an open-source screen reader for Linux environments.
+  
+  - **Download**: [orca.gnome.org](https://orca.gnome.org/)
+  - **Cost**: Free (open-source)
+  - **Best for**: Linux users, GNOME desktop environments
+  - **Key features**: Integrated with GNOME, supports braille displays
+</Card>
+
+### Mobile devices
+
+<Columns cols={2}>
+  <Card title="TalkBack (Android)" icon="android" href="https://support.google.com/accessibility/android/answer/6283677">
+    Google's screen reader for Android devices.
+    
+    - **Access**: Settings > Accessibility > TalkBack
+    - **Cost**: Free (built-in)
+    - **Best for**: Android app testing, mobile web testing
+  </Card>
+
+  <Card title="VoiceOver (iOS)" icon="apple" href="https://support.apple.com/en-mk/guide/iphone/iph3e2e415f/ios">
+    Apple's screen reader for iPhone and iPad.
+    
+    - **Access**: Settings > Accessibility > VoiceOver
+    - **Cost**: Free (built-in)
+    - **Best for**: iOS app testing, mobile web testing
+  </Card>
+</Columns>
+
+## Getting started with screen readers
+
+<Steps>
+  <Step title="Download and install">
+    Choose a screen reader compatible with your operating system from the options above. If you're on Windows, start with NVDA as it's free and widely used.
+  </Step>
+
+  <Step title="Learn basic commands">
+    Familiarize yourself with essential keyboard shortcuts. Every screen reader has different commands for navigation, reading, and interaction.
+  </Step>
+
+  <Step title="Practice on familiar websites">
+    Start by exploring websites you know well. This helps you understand how screen readers announce different types of content and UI elements.
+  </Step>
+
+  <Step title="Test your own work">
+    Use screen readers to test your web applications. Make note of how they announce different pieces of UI and content.
+  </Step>
+</Steps>
+
+## Keyboard commands and cheat sheets
+
+Every screen reader has different keyboard shortcuts and commands it uses to operate.
+
+<Warning>
+  Learning screen reader commands takes time and practice. Start with basic navigation commands before moving to advanced features.
+</Warning>
+
+### Essential commands to learn
+
+While each screen reader has unique commands, most share similar functionality:
+
+- **Start/Stop reading** - Continuous reading from current position
+- **Navigate by headings** - Jump between heading levels
+- **Navigate by landmarks** - Move between page regions (header, nav, main, footer)
+- **List elements** - View all links, headings, or form fields
+- **Read current element** - Hear information about the focused item
+- **Navigate by element type** - Move through buttons, links, or form controls
+
+### Comprehensive cheat sheets
+
+Deque University provides comprehensive keyboard command references for all major screen readers:
+
+<Card 
+  title="Screen reader cheat sheets" 
+  icon="keyboard" 
+  href="https://dequeuniversity.com/screenreaders/"
+>
+  Access detailed keyboard shortcuts and commands for NVDA, JAWS, VoiceOver, Narrator, TalkBack, and more.
+</Card>
+
+## Best practices for testing
+
+<Tip>
+  Test with at least two different screen readers when possible. Different screen readers may announce the same content differently.
+</Tip>
+
+- **Turn off your monitor** - This forces you to rely entirely on audio feedback, simulating the real user experience
+- **Listen for context** - Notice how roles, states, and labels are announced
+- **Check navigation efficiency** - Can users quickly find and access key features?
+- **Test forms thoroughly** - Ensure all form fields have proper labels and validation messages
+- **Verify error messages** - Make sure error announcements are clear and actionable
+
+## Exercise: Explore with a screen reader
+
+<Card title="Practice exercise" icon="clipboard-check">
+  Download a screen reader compatible with your operating system and explore a website of your choosing.
+  
+  **Tasks to complete**:
+  - Navigate using only the keyboard and screen reader
+  - Move between headings to understand page structure
+  - Fill out a form and submit it
+  - Follow links and return to previous pages
+  - Make note of how different UI elements are announced
+  
+  **Questions to consider**:
+  - Can you easily understand the page structure?
+  - Are interactive elements clearly identified?
+  - Is the content announced in a logical order?
+  - Can you complete tasks efficiently?
+</Card>
+
+## Additional resources
+
+- [WebAIM: Screen Reader User Survey](https://webaim.org/projects/screenreadersurvey/)
+- [Deque University: Screen Readers](https://dequeuniversity.com/screenreaders/)
+- [MDN: Accessibility - Screen readers](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Screen_Reader_Implementors_Guide)

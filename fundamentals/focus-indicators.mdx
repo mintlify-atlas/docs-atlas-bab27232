@@ -1,0 +1,402 @@
+---
+title: 'Focus indicators'
+description: 'Learn why focus indicators are essential for keyboard navigation and how to implement visible, accessible focus states.'
+keywords: ['focus indicators', 'keyboard navigation', 'focus visible', 'outline', 'accessibility', 'focus states']
+icon: 'bullseye-pointer'
+---
+
+## Why focus indicators are crucial
+
+Any interactive element must have a **focus indicator** to let keyboard-only users know where they are on the page.
+
+Focus indicators are essential for:
+
+- **Keyboard navigation** - Users who navigate with Tab/Shift+Tab need to see where they are
+- **Motor disabilities** - Users who cannot use a mouse rely entirely on keyboard navigation
+- **Screen reader users** - Visual focus indicators help sighted screen reader users track their position
+- **Power users** - Many users prefer keyboard navigation for efficiency
+- **Temporary limitations** - Broken mouse, touchpad issues, or situational constraints
+
+<Warning>
+  Removing focus indicators without providing visible alternatives makes your website unusable for keyboard-only users.
+</Warning>
+
+## The classic outline
+
+By default, browsers provide a focus outline on interactive elements. While this outline might not match your design, it serves a critical accessibility function.
+
+```css
+/* Browser default focus indicator */
+button:focus {
+  outline: 2px solid blue; /* Browser-specific styling */
+}
+```
+
+<Danger>
+  Never use `outline: none` without providing an alternative focus indicator. This is one of the most common accessibility mistakes.
+</Danger>
+
+### Common anti-pattern
+
+```css
+/* BAD: Removes focus indicator with no alternative */
+button:focus {
+  outline: none;
+}
+```
+
+## Using :focus-visible
+
+The `:focus-visible` pseudo-class is a modern solution that shows focus indicators only when needed - typically for keyboard navigation, not for mouse clicks.
+
+```css
+/* Shows focus indicator only for keyboard navigation */
+button:focus-visible {
+  outline: 2px solid var(--brand-color);
+  outline-offset: 2px;
+}
+```
+
+<Info>
+  `:focus-visible` is supported in all modern browsers. For older browser support, include both `:focus` and `:focus-visible` rules.
+</Info>
+
+## Different ways to show focus
+
+<Check>
+  This doesn't mean that we MUST use the `outline` to show focus. There are all kinds of ways to show a focus indicator.
+</Check>
+
+The Web A11y for Devs course demonstrates several creative approaches to focus indicators:
+
+### 1. No indicator (bad example)
+
+```css
+[focus-none]:focus-visible {
+  outline: none;
+}
+```
+
+<Danger>
+  This example demonstrates what NOT to do. Always provide a visible focus indicator.
+</Danger>
+
+### 2. Classic outline
+
+The traditional approach using the `outline` property:
+
+```css
+[focus-outline]:focus-visible {
+  outline: 2px solid var(--brand-secondary);
+}
+```
+
+### 3. Background color change
+
+Change the background and text color on focus:
+
+```css
+[focus-background] {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+[focus-background]:focus-visible {
+  border-color: var(--brand-secondary);
+  background: var(--brand-secondary);
+  color: white;
+}
+```
+
+<Tip>
+  When using transitions, remember to disable them for users who prefer reduced motion.
+</Tip>
+
+### 4. Box shadow
+
+Use box-shadow for a softer, modern focus indicator:
+
+```css
+[focus-shadow] {
+  box-shadow: 0 0 1px 3px transparent;
+  transition: box-shadow 0.3s ease;
+}
+
+[focus-shadow]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 3px 3px var(--brand-secondary);
+}
+```
+
+### 5. Text styling
+
+Change text appearance for focus indication:
+
+```css
+[focus-text]:focus-visible {
+  color: var(--brand-secondary);
+  text-decoration: underline;
+}
+```
+
+### 6. Transform effect
+
+Use subtle transforms to indicate focus:
+
+```css
+[focus-transform] {
+  transition: scale 0.1s ease;
+}
+
+[focus-transform]:focus-visible {
+  scale: 1.05;
+}
+```
+
+## Interactive demo from the course
+
+The introduction page includes a live demonstration of these different focus indicator styles:
+
+```html
+<div id="focus-indicators" class="my-5 flex flex-wrap items-center gap-4">
+  <button focus-none>No indicator</button>
+  <button focus-outline>Classic outline</button>
+  <button focus-background>Background</button>
+  <button focus-shadow>Box shadow</button>
+  <button focus-text>Text trickery</button>
+  <button focus-transform>Transformation</button>
+</div>
+```
+
+<Info>
+  Try navigating these buttons with the Tab key to see how different focus indicators behave.
+</Info>
+
+## Best practices for focus indicators
+
+<AccordionGroup>
+  <Accordion title="Ensure sufficient contrast" icon="circle-half-stroke">
+    Focus indicators must have a contrast ratio of at least 3:1 against adjacent colors (WCAG 2.2).
+  </Accordion>
+
+  <Accordion title="Make them visible" icon="eye">
+    Focus indicators should be easily noticeable. Subtle differences in color or style may not be enough.
+  </Accordion>
+
+  <Accordion title="Keep consistent" icon="equals">
+    Use a consistent focus indicator style throughout your application so users know what to expect.
+  </Accordion>
+
+  <Accordion title="Don't rely on color alone" icon="palette">
+    Combine color changes with other visual cues like outlines, borders, or transforms.
+  </Accordion>
+
+  <Accordion title="Consider offset" icon="arrows-maximize">
+    Use `outline-offset` to create space between the element and the focus indicator for better clarity.
+    
+    ```css
+    button:focus-visible {
+      outline: 2px solid blue;
+      outline-offset: 2px;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Test with keyboard only" icon="keyboard">
+    Navigate your entire site using only the Tab key. Can you always see where you are?
+  </Accordion>
+</AccordionGroup>
+
+## Working with design teams
+
+Always make sure your interactive components have **visible focus indicators**.
+
+<Tip>
+  Try to have honest and transparent conversations with your design team to make sure focus indicators are properly covered for every feature moving forward.
+</Tip>
+
+### Tips for design collaboration
+
+<Steps>
+  <Step title="Include focus states in designs">
+    Ask designers to include focus states in their mockups alongside hover and active states.
+  </Step>
+
+  <Step title="Explain the requirement">
+    Help designers understand that focus indicators are not optional - they're an accessibility requirement.
+  </Step>
+
+  <Step title="Offer creative solutions">
+    Share examples of beautiful, on-brand focus indicators that match your design system.
+  </Step>
+
+  <Step title="Test together">
+    Demonstrate keyboard navigation to your design team. Seeing the experience firsthand helps build understanding.
+  </Step>
+
+  <Step title="Document standards">
+    Create focus indicator guidelines in your design system documentation.
+  </Step>
+</Steps>
+
+## Focus management for custom components
+
+When building custom interactive components, you need to manage focus properly:
+
+### Custom buttons
+
+If you must use a `<div>` or `<span>` as a button (though you should prefer native `<button>` elements):
+
+```html
+<div 
+  role="button" 
+  tabindex="0"
+  class="custom-button"
+>
+  Click me
+</div>
+```
+
+```css
+.custom-button:focus-visible {
+  outline: 2px solid blue;
+  outline-offset: 2px;
+}
+```
+
+<Warning>
+  Custom buttons require additional work for keyboard support (Enter and Space key handlers) and accessibility. Always prefer native `<button>` elements when possible.
+</Warning>
+
+### Modal dialogs
+
+When opening a modal, trap focus within it:
+
+```javascript
+function openModal() {
+  const modal = document.getElementById('modal');
+  const firstFocusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  
+  modal.style.display = 'block';
+  firstFocusable.focus();
+}
+```
+
+### Skip links
+
+Provide skip links to help keyboard users bypass repetitive content:
+
+```html
+<a href="#main-content" class="skip-link">Skip to content</a>
+```
+
+```css
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+```
+
+## Common focus indicator mistakes
+
+<Warning>
+  Avoid these common mistakes that break keyboard accessibility:
+</Warning>
+
+- **Removing outlines globally** - Never use `* { outline: none; }` in your CSS
+- **Only styling :hover** - Focus states need styling too, not just hover states
+- **Insufficient contrast** - Focus indicators that are barely visible don't help users
+- **Missing focus on custom components** - All interactive elements need focus indicators
+- **Breaking focus order** - Using CSS positioning or JavaScript incorrectly can break the natural tab order
+- **Forgetting focus within components** - Accordions, tabs, and other composite widgets need internal focus management
+
+## Testing your focus indicators
+
+<Card title="Testing checklist" icon="clipboard-check">
+  1. **Tab through your entire page** - Can you see where focus is at all times?
+  2. **Check contrast** - Do focus indicators have sufficient contrast (3:1 minimum)?
+  3. **Test on different backgrounds** - Focus indicators should work on all background colors
+  4. **Test with zoom** - Focus indicators should remain visible at 200% zoom
+  5. **Try different browsers** - Focus styles can vary between browsers
+  6. **Use browser DevTools** - Chrome and Firefox have accessibility inspectors that highlight focus
+  7. **Get feedback from keyboard users** - Real user testing is invaluable
+</Card>
+
+## CSS example from the course
+
+Here's the complete CSS from the Web A11y for Devs course showing various focus indicator approaches:
+
+```css
+#focus-indicators {
+  button:focus-visible {
+    outline: none;
+  }
+
+  [focus-none] {
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  [focus-outline] {
+    &:focus-visible {
+      outline: 2px solid var(--brand-secondary);
+    }
+  }
+
+  [focus-background] {
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+
+    &:focus-visible {
+      border-color: var(--brand-secondary);
+      background: var(--brand-secondary);
+      color: white;
+    }
+  }
+
+  [focus-shadow] {
+    box-shadow: 0 0 1px 3px transparent;
+    transition: box-shadow 0.3s ease;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 3px 3px var(--brand-secondary);
+    }
+  }
+
+  [focus-text] {
+    &:focus-visible {
+      color: var(--brand-secondary);
+      text-decoration: underline;
+    }
+  }
+
+  [focus-transform] {
+    transition: scale 0.1s ease;
+
+    &:focus-visible {
+      scale: 1.05;
+    }
+  }
+}
+```
+
+## Additional resources
+
+- [WCAG 2.2: Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)
+- [MDN: :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible)
+- [Focus Indicators: A Guide](https://www.sarasoueidan.com/blog/focus-indicators/)
+- [WebAIM: Keyboard Accessibility](https://webaim.org/techniques/keyboard/)

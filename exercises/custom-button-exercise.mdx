@@ -1,0 +1,212 @@
+---
+title: Custom button exercise
+description: Learn to convert a div element into a fully accessible button with proper semantics and keyboard support
+icon: hand-pointer
+---
+
+## Exercise objective
+
+In this exercise, you'll learn why native HTML buttons are superior to custom div-based buttons, and how to properly implement an accessible custom button if you absolutely need one.
+
+## The challenge
+
+You'll find a `<div>` element on the introduction page that needs to be converted into a fully functional, accessible button.
+
+### The problematic div
+
+Here's what you're starting with:
+
+```html
+<div>Click me</div>
+```
+
+This div has several accessibility problems:
+- No semantic meaning (screen readers don't know it's a button)
+- Not keyboard accessible (can't be reached with Tab key)
+- No keyboard interaction (Enter/Space keys don't work)
+- Not included in the focus order
+- No role announcement for assistive technologies
+
+## Your task
+
+<Steps>
+  <Step title="Locate the exercise file">
+    Navigate to `src/exercises/custom-button/custom-button.js` in the course repository.
+  </Step>
+  
+  <Step title="Add semantic role">
+    First, give the div a proper ARIA role so screen readers know it's a button:
+    
+    ```javascript
+    const customButton = document.querySelector('.custom-button');
+    customButton.setAttribute('role', 'button');
+    ```
+  </Step>
+  
+  <Step title="Make it keyboard accessible">
+    Add the element to the tab order:
+    
+    ```javascript
+    customButton.setAttribute('tabindex', '0');
+    ```
+    
+    The `tabindex="0"` value places the element in the natural tab order of the page.
+  </Step>
+  
+  <Step title="Add click handler">
+    Implement the click event handler:
+    
+    ```javascript
+    customButton.addEventListener('click', () => {
+      console.log('Button clicked!');
+      // Your button logic here
+    });
+    ```
+  </Step>
+  
+  <Step title="Add keyboard support">
+    Buttons should respond to both Enter and Space keys:
+    
+    ```javascript
+    customButton.addEventListener('keydown', (event) => {
+      // Check for Enter or Space key
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault(); // Prevent page scroll on Space
+        customButton.click(); // Trigger the click event
+      }
+    });
+    ```
+  </Step>
+  
+  <Step title="Test your implementation">
+    Test the button with:
+    - **Mouse**: Click the button
+    - **Keyboard**: Tab to the button and press Enter or Space
+    - **Screen reader**: Navigate to the button and verify it's announced as a button
+    
+    <Note>
+      The button should have a visible focus indicator when you tab to it.
+    </Note>
+  </Step>
+</Steps>
+
+## Complete solution
+
+Here's the complete JavaScript solution:
+
+```javascript custom-button.js
+const customButton = document.querySelector('.custom-button');
+
+// Add proper role for screen readers
+customButton.setAttribute('role', 'button');
+
+// Make it keyboard accessible
+customButton.setAttribute('tabindex', '0');
+
+// Add click handler
+customButton.addEventListener('click', () => {
+  console.log('Button clicked!');
+  alert('Custom button activated!');
+});
+
+// Add keyboard support for Enter and Space keys
+customButton.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    customButton.click();
+  }
+});
+```
+
+## The better solution
+
+<Warning>
+  While the above solution makes the div accessible, **using a native `<button>` element is always preferred**.
+</Warning>
+
+Here's why native buttons are better:
+
+```html
+<!-- Instead of this custom div: -->
+<div class="custom-button" role="button" tabindex="0">Click me</div>
+
+<!-- Just use this: -->
+<button class="custom-button">Click me</button>
+```
+
+### What native buttons give you for free
+
+<CardGroup cols={2}>
+  <Card title="Semantic role" icon="tag">
+    Native buttons automatically have `role="button"` and are announced correctly by screen readers.
+  </Card>
+  
+  <Card title="Keyboard support" icon="keyboard">
+    Enter and Space keys work automatically without any JavaScript.
+  </Card>
+  
+  <Card title="Focus management" icon="bullseye">
+    Buttons are in the tab order by default with proper focus indicators.
+  </Card>
+  
+  <Card title="Form integration" icon="list-check">
+    Native buttons can submit forms and have `type`, `disabled`, and `name` attributes.
+  </Card>
+</CardGroup>
+
+## Testing checklist
+
+Verify your button implementation:
+
+<AccordionGroup>
+  <Accordion title="Screen reader testing">
+    - [ ] Button is announced as a "button" by the screen reader
+    - [ ] Button text/label is read correctly
+    - [ ] Screen reader indicates when the button is focused
+    - [ ] Screen reader announces button state changes (if applicable)
+  </Accordion>
+  
+  <Accordion title="Keyboard testing">
+    - [ ] Button can be reached using the Tab key
+    - [ ] Button activates when pressing Enter key
+    - [ ] Button activates when pressing Space key
+    - [ ] Button has a visible focus indicator
+    - [ ] Tab order makes logical sense
+  </Accordion>
+  
+  <Accordion title="Mouse testing">
+    - [ ] Button responds to mouse clicks
+    - [ ] Hover states are visible (if styled)
+    - [ ] Cursor changes to pointer on hover
+  </Accordion>
+  
+  <Accordion title="Visual testing">
+    - [ ] Button looks interactive (not like plain text)
+    - [ ] Focus indicator is visible and meets contrast requirements
+    - [ ] Button is clearly distinguishable from surrounding content
+  </Accordion>
+</AccordionGroup>
+
+## Common mistakes to avoid
+
+<Warning>
+  **Don't use `<div>` or `<span>` for buttons** unless you have a very specific reason and implement full accessibility support.
+</Warning>
+
+<Warning>
+  **Don't forget the Space key** - Many developers only implement Enter key support, but buttons should respond to both Enter and Space.
+</Warning>
+
+<Warning>
+  **Don't forget `event.preventDefault()`** on Space key - Without it, the page will scroll when Space is pressed.
+</Warning>
+
+## Learn more
+
+<Card title="Button patterns" icon="hand-pointer" href="/patterns/buttons">
+  Learn more about accessible button patterns and best practices
+</Card>
+
+## Next steps
+
+Once you've completed this exercise, move on to the [Broken landmarks exercise](/exercises/broken-landmarks-exercise) to learn about proper page structure.
