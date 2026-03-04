@@ -1,0 +1,68 @@
+{
+  "projectType": "general",
+  "projectName": "Web A11y for Developers",
+  "projectDescription": "A comprehensive web accessibility training course teaching developers best practices for building accessible web applications.",
+  "theme": "almond",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#60A5FA",
+  "darkColor": "#1E40AF",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "introduction",
+          "course-structure"
+        ]
+      },
+      {
+        "group": "Fundamentals",
+        "pages": [
+          "fundamentals/screen-readers",
+          "fundamentals/reduced-motion",
+          "fundamentals/focus-indicators",
+          "fundamentals/semantic-html"
+        ]
+      },
+      {
+        "group": "Common Patterns",
+        "pages": [
+          "patterns/buttons",
+          "patterns/landmarks",
+          "patterns/navigation"
+        ]
+      },
+      {
+        "group": "Exercises",
+        "pages": [
+          "exercises/reduced-motion-exercise",
+          "exercises/custom-button-exercise",
+          "exercises/broken-landmarks-exercise"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
+          "resources/tools",
+          "resources/guidelines",
+          "resources/learning-materials"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "4-day structured course covering web accessibility fundamentals",
+    "Interactive exercises with real HTML/CSS/JS examples",
+    "Screen reader compatibility and testing guidance",
+    "Best practices for semantic HTML and ARIA",
+    "Focus management and keyboard navigation patterns",
+    "Reduced motion and animation accessibility",
+    "Comprehensive resource links and external references"
+  ],
+  "publicApiSurface": [
+    "HTML Pages: index.html, introduction.html, broken-landmarks.html",
+    "Exercises: reduced-motion (CSS), custom-button (JavaScript)",
+    "Course Materials: Day 1 notes and slides (PDF)",
+    "Development Server: Bun-based local server (port 3000)"
+  ]
+}
